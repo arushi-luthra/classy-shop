@@ -1,0 +1,20 @@
+<% layout('layout') -%>
+<section>
+  <h2>Your Orders</h2>
+  <% if (!orders || orders.length === 0) { %>
+    <p>No orders yet. <a href="/products">Shop now</a></p>
+  <% } else { %>
+    <ul class="orders">
+      <% orders.forEach(o => { %>
+        <li>
+          <strong>Order</strong> #<%= o._id %> — ₹<%= o.total.toFixed(2) %> — <%= o.status %>
+          <ul>
+            <% o.items.forEach(i => { %>
+              <li><%= i.quantity %> × <%= i.product.title %> (₹<%= i.price.toFixed(2) %>)</li>
+            <% }) %>
+          </ul>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</section>

@@ -1,0 +1,17 @@
+
+<% layout('layout') -%>
+<section>
+  <h2>Checkout</h2>
+  <h3>Order summary</h3>
+  <ul>
+    <% cart.items.forEach(it => { %>
+      <li><%= it.product.title %> — <%= it.quantity %> × ₹<%= it.product.price.toFixed(2) %></li>
+    <% }) %>
+  </ul>
+  <p class="total">Total: ₹<%= total.toFixed(2) %></p>
+
+  <form action="/orders/place" method="post">
+    <label>Delivery address<textarea name="address" required>Sample address</textarea></label>
+    <button type="submit">Place order</button>
+  </form>
+</section>

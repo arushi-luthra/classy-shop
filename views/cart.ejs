@@ -1,0 +1,33 @@
+<% layout('layout') -%>
+<section>
+  <h2>Your Cart</h2>
+  <% if (!cart || cart.items.length === 0) { %>
+    <p>Your cart is empty. <a href="/products">Shop now</a></p>
+  <% } else { %>
+    <form action="/cart/update" method="post">
+      <table class="cart-table">
+        <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th></tr></thead>
+        <tbody>
+          <% let total = 0; %>
+          <% cart.items.forEach(function(item, idx){ %>
+            <% const p = item.product; const subtotal = (p.price * item.quantity); total += subtotal; %>
+            <tr>
+              <td><a href="/products/<%= p._id %>"><%= p.title %></a></td>
+              <td>₹<%= p.price.toFixed(2) %></td>
+              <td>
+                <input type="hidden" name="productId" value="<%= p._id %>" />
+                <input type="number" name="quantity" value="<%= item.quantity %>" min="0" />
+              </td>
+              <td>₹<%= subtotal.toFixed(2) %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+      <p class="total">Total: ₹<%= total.toFixed(2) %></p>
+      <div class="actions">
+        <button formaction="/cart/clear" formmethod="post">Clear Cart</button>
+        <a class="btn" href="/orders/checkout">Proceed to Checkout</a>
+      </div>
+    </form>
+  <% } %>
+</section>

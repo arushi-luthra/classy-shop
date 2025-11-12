@@ -1,0 +1,53 @@
+<% layout('layout') -%>
+
+<!-- HERO -->
+<section style="padding:60px 0; text-align:center; background:linear-gradient(135deg,#6b46c1,#06b6d4); color:#fff;">
+  <div class="wrap">
+    <h1 style="font-size:48px; font-weight:800; margin-bottom:16px;">Welcome to ClassyShop</h1>
+    <p style="font-size:20px; max-width:700px; margin:0 auto 32px;">
+      Discover amazing products at unbeatable prices. Shop with confidence and style.
+    </p>
+    <a href="/products" class="primary" style="padding:16px 32px; border-radius:999px; font-size:18px; text-decoration:none;">
+      🛒 Shop Now
+    </a>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section style="padding:60px 0;">
+  <div class="wrap" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:24px;">
+    <div class="card" style="padding:24px;">
+      <h3>🚚 Fast Shipping</h3>
+      <p>Quick and reliable delivery right to your doorstep.</p>
+    </div>
+    <div class="card" style="padding:24px;">
+      <h3>✨ Quality Products</h3>
+      <p>Only the best items, curated with care.</p>
+    </div>
+    <div class="card" style="padding:24px;">
+      <h3>🔒 Secure Checkout</h3>
+      <p>Your data and payments are always safe with us.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS (optional preview) -->
+<% if (typeof featured !== 'undefined' && featured.length) { %>
+<section style="padding:60px 0; background:#f9fafb;">
+  <div class="wrap" style="text-align:center;">
+    <h2 style="font-size:32px; margin-bottom:24px;">Featured Products</h2>
+    <div class="grid">
+      <% featured.forEach(p => { %>
+        <div class="card">
+          <img src="<%= p.image ? p.image : '/images/placeholder.jpg' %>" class="thumb" alt="<%= p.title %>" onerror="this.src='/images/placeholder.jpg'"/>
+          <h3><a href="/products/<%= p._id %>"><%= p.title %></a></h3>
+          <p class="price">₹<%= p.price.toFixed(2) %></p>
+        </div>
+      <% }) %>
+    </div>
+    <div style="margin-top:24px;">
+      <a href="/products" class="primary" style="padding:12px 24px; border-radius:8px; text-decoration:none;">Browse All Products</a>
+    </div>
+  </div>
+</section>
+<% } %>

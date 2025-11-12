@@ -1,0 +1,48 @@
+<% layout('layout') -%>
+<section>
+  <h2>Products</h2>
+  <div class="grid">
+    <% products.forEach(function(p){ %>
+      <div class="card">
+        <!-- Category + stock -->
+        <div class="meta">
+          <span class="badge"><%= p.category || 'General' %></span>
+          <span class="text-muted">
+            <%= (p.stock != null) ? (p.stock + ' left') : '' %>
+          </span>
+        </div>
+
+        <!-- Product image with fallback -->
+        <img 
+          src="<%= p.image && p.image.startsWith('/') ? p.image : (p.image ? p.image : '/images/placeholder.jpg') %>"
+          alt="<%= p.title %>"
+          class="thumb"
+          loading="lazy"
+          onerror="this.onerror=null; this.src='/images/placeholder.jpg';"
+        />
+
+        <!-- Title + description -->
+        <h3><a href="/products/<%= p._id %>"><%= p.title %></a></h3>
+        <% if (p.description) { %>
+          <p class="description">
+            <%= p.description.length > 120 ? p.description.substring(0,117) + '...' : p.description %>
+          </p>
+        <% } %>
+
+        <!-- Price + Add to Cart -->
+        <div class="actions">
+          <div class="price">₹<%= p.price ? p.price.toFixed(2) : '0.00' %></div>
+          <form action="/cart/add" method="post" style="margin-left:auto;">
+            <input type="hidden" name="productId" value="<%= p._id %>" />
+            <button type="submit" class="primary">Add to cart</button>
+          </form>
+        </div>
+
+        <!-- Debug (remove later) -->
+        <p style="font-size:11px; color:#9aa1b7; margin-top:8px;">
+          DEBUG image field: <%= p.image ? p.image : '— none —' %>
+        </p>
+      </div>
+    <% }) %>
+  </div>
+</section>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>ClassyShop</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="/images/placeholder.jpg" type="image/jpeg">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/styles/main.css" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <!-- Search bar -->
+  <section class="wrap" style="margin: 16px auto; text-align:center;">
+    <form action="/products/search" method="get" style="max-width:480px; margin:0 auto; display:flex; gap:8px;">
+      <input 
+        type="text" 
+        name="q" 
+        placeholder="Search for products..." 
+        value="<%= typeof query !== 'undefined' ? query : '' %>"
+        style="flex:1;"
+      />
+      <button type="submit" class="primary">Search</button>
+    </form>
+  </section>
+
+  <main class="container">
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="alert error"><%= error %></div>
+    <% } %>
+    <%- body %>
+  </main>
+
+  <%- include('partials/footer') %>
+
+  <!-- Image loader & fallback -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('img.thumb').forEach(img => {
+        // Fade-in effect
+        if (img.complete && img.naturalWidth !== 0) {
+          img.classList.add('loaded');
+        } else {
+          img.addEventListener('load', () => img.classList.add('loaded'));
+        }
+
+        // Smart fallback for .jpg <-> .jpeg
+        img.addEventListener('error', function onErr() {
+          let src = img.src || '';
+          if (!src) return;
+
+          if (src.match(/\.jpg$/i)) {
+            img.src = src.replace(/\.jpg$/i, '.jpeg');
+          } else if (src.match(/\.jpeg$/i)) {
+            img.src = src.replace(/\.jpeg$/i, '.jpg');
+          } else {
+            img.src = '/images/placeholder.jpg';
+          }
+
+          img.removeEventListener('error', onErr);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
